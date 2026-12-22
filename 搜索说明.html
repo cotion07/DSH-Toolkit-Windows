@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>DSH 工具箱 · 联网搜索详解</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#142f33;font:16px/1.78 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}main{max-width:980px;margin:auto;padding:40px 36px 58px}
+header{background:#093d40;color:#f5fffc;padding:36px 40px 32px;border-radius:20px;position:relative;overflow:hidden}header:before{content:"";display:block;position:absolute;top:-112px;right:-48px;width:272px;height:272px;border:1px solid #337172;border-radius:100%;box-shadow:0 0 0 28px #10494b,0 0 0 29px #337172,0 0 0 56px #10494b;opacity:.7}
+header>*{position:relative}header p{max-width:590px;margin:0;color:#d4eeea}.label{font:600 13px/1.8 Consolas,monospace;color:#9ce7bd;letter-spacing:.12em}h1{font-size:clamp(27px,5vw,40px);line-height:1.35;letter-spacing:-.02em;margin:16px 0 12px}
+nav{display:flex;gap:12px 24px;flex-wrap:wrap;padding:17px 6px;font-size:14px}a{color:#096c63;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+section{margin:16px 0 24px;padding:26px 34px 28px;background:white;border:1px solid #dbe5e1;border-radius:16px}h2{font-size:23px;margin:0 0 16px;line-height:1.4}h2 span{font:600 15px Consolas,monospace;color:#148371;margin-right:14px}h3{font-size:17px;margin:19px 0 5px}p{margin:7px 0 12px}p:last-child{margin-bottom:0}code,kbd{font:500 .93em/1.5 Consolas,"Microsoft YaHei",monospace;overflow-wrap:anywhere;background:#eaf3ef;padding:2px 6px;border-radius:5px}
+kbd{display:inline-block;background:#0b625b;color:#fff;min-width:26px;text-align:center}b,strong{color:#123e40}li{margin:10px 0}ol,ul{padding-left:1.45em}li::marker{color:#107c6d;font-weight:bold}.hint,.cost{border-left:4px solid #168371;padding:12px 16px;background:#edf8f4;border-radius:2px 9px 9px 2px;margin:16px 0 4px}.cost{background:#fff6df;border-color:#c68a18}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{vertical-align:top;border-bottom:1px solid #dce7e4;padding:11px 10px;overflow-wrap:anywhere}th{background:#edf5f2;font-weight:600}td:first-child{width:26%;font-weight:600}tr:last-child td{border:0}blockquote{margin:7px 0 15px;padding:10px 15px;background:#f3f7f7;border-radius:7px;user-select:all}
+footer,small{font-size:14px;color:#4c656a}footer{padding:0 5px}footer a{display:inline-block;margin-right:16px}pre{padding:12px;background:#edf5f2;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}
+@media(max-width:620px){main{padding:14px}header,section{padding:20px 16px}nav{gap:5px 14px}section{margin:6px 0 15px}td,th{padding:8px 5px}td:first-child{width:30%}body{font-size:15px}}
+@media print{body,header,header p,.label,kbd{background:white;color:black}main{padding:0}header,section{padding:12px 0;margin:8px;border:none}nav,header:before{display:none}tr,p,blockquote,li{break-inside:avoid}h2,h3{break-after:avoid}body{font-size:11pt}a{color:inherit}}
+</style></head><body><main>
+<header><div class="label">DSH TOOLKIT &nbsp; / &nbsp; SEARCH &nbsp; / &nbsp; 2.0 RC3</div>
+<h1>在新电脑上给 DSH 加联网搜索</h1>
+<p>海外资料优先用 Exa，中文资料优先用 WorkBuddy AI 国际版。也可以只启用 Exa，免登录，避免使用 WorkBuddy 积分。</p></header>
+<nav><a href="使用说明.html">返回工具箱指南</a><a href="#install">首次安装</a><a href="#check">验证</a><a href="#route">选用引擎</a><a href="#menu">菜单与还原</a><a href="#fix">排查问题</a><a href="#data">数据与版本</a></nav>
+<section id="install"><h2><span>01</span>首次安装</h2>
+<p>准备一台安装了 <strong>DeepSeek Harness 桌面版</strong>的 Windows 电脑，先确认 DSH 已能正常聊天。用日常运行 DSH 的 Windows 用户操作。只需带走 <code>DSH-Toolkit-Windows-2.0.0-rc.3.zip</code>，无需复制旧电脑的用户目录。</p>
+<ol>
+<li><b>先打开一次 DSH，再完全退出。</b> 如有托盘图标，从托盘退出。解压整个 ZIP 到本机普通文件夹，保持 <code>app</code> 与 <code>Start.cmd</code> 在同一层。</li>
+<li><b>双击 <code>Start.cmd</code>。</b> 检查显示的 DSH 版本和配置位置。输入 <kbd>1</kbd> 后回车，确认时输入 <kbd>y</kbd>。只用 Exa 请选 <kbd>2</kbd>，确认后直接跳到第 5 步。</li>
+<li><b>首次启用双引擎时等待下载。</b> 工具利用 DSH 自带的 Node.js，自动校验并安装国际版 CLI。若出现 <strong>CodeBuddy Code</strong> 登录页，用上下键选 <strong>Log in via International Site</strong>，按回车。在浏览器里核实要扣积分的账号再授权。已有有效登录时可能直接跳到确认步骤。</li>
+<li><b>绑定本机的搜索账号。</b> 登录完成后回到 CLI，输入 <code>/exit</code> 并回车。请保留开头的斜杠。核对显示的登录名前缀，正确再输入 <kbd>y</kbd>。若账号不对，输入 <kbd>n</kbd>，再从菜单选 <kbd>4</kbd>。</li>
+<li><b>看到“设置已完成”后选 <kbd>3</kbd> 做检查。</b> 回车返回菜单，选 <kbd>0</kbd> 退出。启动 DSH 并新建会话。平时无需保持安装窗口打开。</li>
+</ol>
+<div class="hint"><b>新电脑只装搜索即可。</b> 搜索组件无需 Cockpit Tools 或 Sub2API。聊天和积分调度请参阅<a href="使用说明.html">工具箱安装指南</a>。历史对话和登录凭据不会被迁移。原有网页获取提供方会保留。</div>
+</section>
+<section id="check"><h2><span>02</span>用一条消息验证</h2>
+<p>在 DSH 的“设置 → 网页搜索与获取”中检查“网页搜索提供方”。双引擎应显示 <strong>Exa + WorkBuddy AI 国际版</strong>，单引擎应显示 <strong>Exa</strong>。网页获取提供方沿用原设置。</p>
+<h3>先测试 Exa 和网页读取</h3>
+<blockquote>只用 Exa 搜索 Python pathlib 官方文档，给我两个原文链接。再用 web_fetch 打开其中一个页面，说明 Path 的作用。</blockquote>
+<p>展开工具详情，应看到搜索来源和原文链接，以及单独的网页读取记录。模型可能自行选择工具。菜单 <kbd>3</kbd> 可绕过聊天模型直接测试 Exa。</p>
+<h3>再测试高级搜索</h3>
+<blockquote>只用 Exa 高级搜索，使用 includeDomains 限定 docs.python.org，查 pathlib 的 Path.read_text，给我三条以内的结果。</blockquote>
+<h3>可选测试中文代搜，会消耗积分</h3>
+<blockquote>只用 WorkBuddy AI 国际版搜索中国政府网关于节假日安排的通知，给我原文链接。只发起一次检索。</blockquote>
+<p>查看工具详情中的 <strong>WorkBuddy AI 国际版 · Lite</strong> 和本轮 CLI 上报值。未上报或超时也可能已扣费，最终以账号记录为准。</p>
+</section>
+<section id="route"><h2><span>03</span>双引擎怎样选</h2>
+<table><thead><tr><th>场景</th><th>处理方式</th></tr></thead><tbody>
+<tr><td>海外、英文资料</td><td>优先 Exa。可直接说“请查英文官网，中文回答”。</td></tr>
+<tr><td>中文资料</td><td>优先使用绑定的 WorkBuddy AI 国际版账号。中英文混合时，明确说明来源地区或引擎更可靠。</td></tr>
+<tr><td>Exa 受限或没有有效来源</td><td>Exa 限流、额度不足、服务异常或没有通过筛选的网址时，允许改用 WorkBuddy。结果是否符合需求仍要核对原文。</td></tr>
+<tr><td>WorkBuddy 积分不足</td><td>若这轮未尝试过 Exa，且允许用 Exa，可回退一次。登录失效或账号不符时停止提交给 WorkBuddy，避免误用其他账号。</td></tr>
+<tr><td>明确指定</td><td>说“只用 Exa”或“只用 WorkBuddy AI”可限制本次搜索。“优先用 Exa”仍允许回退。希望始终禁用代搜，请选菜单 2。</td></tr>
+<tr><td>高级筛选</td><td>Exa 支持域名、日期等条件。回退到 WorkBuddy 时使用普通 Lite 搜索，继续过滤域名，部分日期和地区条件需核实。</td></tr>
+</tbody></table>
+<div class="cost"><b>费用边界</b>　Exa 使用公开 MCP 免密钥额度，可能限流。WorkBuddy 每次代搜会使用账号积分，费用随请求变化。工具限制每次代搜只允许一次 Lite 调用，一条聊天消息仍可能触发多次搜索。DSH 的聊天模型按原方案计费。</div>
+</section>
+<section id="menu"><h2><span>04</span>日常管理与还原</h2>
+<table><tbody>
+<tr><td><kbd>1</kbd> 双引擎</td><td>安装、重新启用或修复。已安装时复用校验通过的 CLI。每台电脑可独立确认一个账号。</td></tr>
+<tr><td><kbd>2</kbd> 仅 Exa</td><td>免 WorkBuddy 登录，保留普通和高级搜索。退出双引擎后不再自动代搜。</td></tr>
+<tr><td><kbd>3</kbd> 检查</td><td>检查插件和账号匹配情况。选择 y 后用固定公开关键词测试两次 Exa。不会发送 WorkBuddy 搜索或调用聊天模型。</td></tr>
+<tr><td><kbd>4</kbd> 重新绑定</td><td>打开官方 CLI。必要时用 <code>/logout</code> 退出旧账号，再用 <code>/login</code> 选择国际站。若窗口已退回菜单，重新选择 1。登录可能与同一 Windows 用户的其他 CodeBuddy 终端共享。</td></tr>
+<tr><td><kbd>5</kbd> 恢复原搜索</td><td>先完全退出 DSH，再选择 5 并确认。工具会备份当前状态并撤销自身注册。保留下载组件及登录状态，不会替你登出账号。</td></tr>
+<tr><td><kbd>0</kbd> 退出</td><td>关闭助手，已经安装的插件继续由 DSH 加载。</td></tr>
+</tbody></table>
+<p>切换模式或还原后都要重新启动 DSH。安装完成后可以移动解压文件夹，建议保留原 ZIP 以便修复或还原。若准备交出电脑，请另行退出官方 CLI 的登录。</p>
+</section>
+<section id="fix"><h2><span>05</span>遇到问题时</h2>
+<h3>找不到 DSH 或安装在其他盘</h3>
+<p>默认检查当前用户和系统的 DeepSeek Harness 安装目录。若是自定义目录，在解压后的文件夹中打开 PowerShell，把下方路径换成包含 <code>resources</code> 的实际安装目录后运行。</p>
+<pre>$env:DSH_DESKTOP_DIR = 'D:\Apps\DeepSeek Harness'
+.\Start.cmd</pre>
+<p>已设置 <code>DSH_HOME</code> 的用户需要确保启动助手与桌面版使用同一数据目录。若版本不兼容，先核对桌面版是否带有完整 Node.js 运行时。</p>
+<h3>下载卡住或登录界面无法打开</h3>
+<p>请检查对 <code>registry.npmjs.org</code> 和国际站的访问，预留约 1 GB 可用空间。下载中断时程序会自动重试，服务端支持分段请求时可在本轮续传。仍有问题可先装仅 Exa。CLI 启动或单次 Lite 校验失败时，检查 Git for Windows 和 Git Bash，重启助手后再试。</p>
+<h3>没有结果或提示额度不足</h3>
+<p>先选 3 诊断。确认能访问 <code>mcp.exa.ai</code>，并查看当前模式及账号。Exa 限流时可稍后重试。网页读取出现 403 或 503 时，可换一个公开网址验证。搜索成功不代表任意网站都会允许读取。</p>
+<h3>提示已有同名插件或无法自动还原</h3>
+<p>已有定制版本时无需重复安装。工具发现配置冲突会停止。若安装后手动编辑过搜索项，先保留当前文件，与备份对照，仅处理本工具的两项注册。不要直接用旧备份覆盖此后新增的模型或其他设置。</p>
+<h3>关闭 Cockpit Tools 会怎样</h3>
+<p>本工具的两种搜索模式都不需要它。另行配置的双账号聊天调度如需经 Cockpit CLI 刷新积分，必须让 Cockpit Tools 在同一台电脑、同一用户下后台运行。可以收进托盘，完全退出后无法继续从该接口刷新。</p>
+</section>
+<section id="data"><h2><span>06</span>版本与数据位置</h2>
+<p><b>验证环境</b>　Windows x64，DeepSeek Harness 桌面版 0.3.0-rc.2，自带 Node.js 24.22.3，CodeBuddy Code 2.191.3。其他系统与桌面版本未实机验证。本工具为独立的本地安装助手。</p>
+<p><b>联网和隐私</b>　只搜公开资料。服务商会收到检索词和必要的筛选条件，自动回退时两家服务商都可能收到同一检索词。插件不主动把整段聊天记录发送给搜索服务。请勿把密钥、私人文件内容或机密数据写进检索词。</p>
+<p>ZIP 不含个人凭据、对话、账户标识或旧机配置。工具仅在新电脑本地保存绑定账号标识的摘要、模式及运行路径，登录由官方 CLI 管理。备份可能包含本机的敏感配置，请勿转发。</p>
+<ul>
+<li>默认数据目录为 <code>%USERPROFILE%\.dsh</code>。设置了 <code>DSH_HOME</code> 时以它为准。</li>
+<li>桌面配置为 <code>profiles\desktop\cordis.patch.yml</code>。安装时追加搜索注册并保留现有网页获取设置。还原时若原配置为空，会保留有效的空列表。</li>
+<li>组件在 <code>plugin-data\dsh-search-kit</code>，配置备份在 <code>backups\desktop-search-*.yml.bak</code>。CLI 依赖按锁定版本获取并校验 SHA-512。</li>
+<li>常规入口为 <code>web_search</code>，高级入口为 <code>mcp__exa__web_search_advanced_exa</code>。如已有单独的 Exa MCP，原连接会保留，本工具另用 <code>dsh_exa_search</code> 和 <code>dsh_exa_advanced</code>。原连接发起的查询沿用它自身的规则。</li>
+</ul></section>
+<footer>官方参考　<a href="https://exa.ai/docs/reference/exa-mcp">Exa MCP</a><a href="https://www.workbuddy.ai/docs/zh/cli/quickstart">WorkBuddy 国际版 CLI</a><a href="https://github.com/jlcodes99/cockpit-tools/blob/v1.6.5/README.md?plain=1#L443-L478">Cockpit Tools 命令行</a></footer>
+</main></body></html>

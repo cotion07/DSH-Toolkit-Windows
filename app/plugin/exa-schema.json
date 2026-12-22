@@ -1,0 +1,265 @@
+{
+  "web_search_exa": {
+    "type": "object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Natural language search query. Should be a semantically rich description of the ideal page, not just keywords. Optionally include category:<type> (company, people) to focus results — e.g. 'category:people John Doe software engineer'."
+      },
+      "numResults": {
+        "description": "Number of search results to return (default: 10).",
+        "type": "number"
+      },
+      "objective": {
+        "description": "Goal for this search turn; say which documents should rank first, which should be excluded, and what specific facts or figures to pull from them.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      }
+    },
+    "required": [
+      "query",
+      "objective"
+    ],
+    "additionalProperties": false
+  },
+  "web_search_advanced_exa": {
+    "type": "object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "query": {
+        "description": "Search query - can be a question, statement, or keywords",
+        "type": "string",
+        "minLength": 1
+      },
+      "numResults": {
+        "description": "Number of results (1-100, default: 10)",
+        "type": "number"
+      },
+      "type": {
+        "description": "Search type. 'auto' is the default and recommended type. It returns high-quality results and supports every parameter. 'lite' is the low-cost, low-latency type and serves cached content. It supports only query, numResults, category, includeDomains, excludeDomains, startPublishedDate, endPublishedDate, userLocation, moderation, decisions, textMaxCharacters and the highlights parameters. 'instant' and 'fast' are legacy types. Use 'lite' instead of 'instant'. Use 'lite' instead of 'fast', or 'auto' when the search needs a parameter 'lite' does not support.",
+        "type": "string",
+        "enum": [
+          "auto",
+          "lite",
+          "fast",
+          "instant"
+        ]
+      },
+      "category": {
+        "description": "Filter results to a specific category",
+        "type": "string",
+        "enum": [
+          "company",
+          "publication",
+          "news",
+          "pdf",
+          "github",
+          "personal site",
+          "people",
+          "financial report"
+        ]
+      },
+      "includeDomains": {
+        "description": "Only include results from these domains (e.g., ['arxiv.org', 'github.com'])",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "excludeDomains": {
+        "description": "Exclude results from these domains",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "startPublishedDate": {
+        "description": "Only include results published after this date (ISO 8601: YYYY-MM-DD)",
+        "type": "string"
+      },
+      "endPublishedDate": {
+        "description": "Only include results published before this date (ISO 8601: YYYY-MM-DD)",
+        "type": "string"
+      },
+      "userLocation": {
+        "description": "ISO country code for geo-targeted results (e.g., 'US', 'GB', 'DE')",
+        "type": "string"
+      },
+      "moderation": {
+        "description": "Filter out unsafe/inappropriate content",
+        "type": "boolean"
+      },
+      "additionalQueries": {
+        "description": "Additional query variations to expand search coverage",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "textMaxCharacters": {
+        "description": "Max characters of page text per result. Set it to get page text alongside highlights or summaries.",
+        "type": "number",
+        "minimum": 1
+      },
+      "enableSummary": {
+        "description": "Enable summary generation for results",
+        "type": "boolean"
+      },
+      "summaryQuery": {
+        "description": "Focus query for summary generation",
+        "type": "string"
+      },
+      "enableHighlights": {
+        "description": "Enable highlights extraction",
+        "type": "boolean"
+      },
+      "highlightsMaxCharacters": {
+        "description": "Maximum total characters across all highlights per URL.",
+        "type": "number"
+      },
+      "highlightsQuery": {
+        "description": "Query for highlight relevance",
+        "type": "string"
+      },
+      "maxAgeHours": {
+        "description": "Maximum age of cached content in hours. 0 = return live content, fetched within the last 60 seconds, omit = use cached content with fresh fetch fallback",
+        "type": "number"
+      },
+      "livecrawlTimeout": {
+        "description": "Timeout in milliseconds for fetching fresh content when maxAgeHours triggers a live fetch",
+        "type": "number"
+      },
+      "decisions": {
+        "type": "object",
+        "properties": {
+          "questions": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "noul"
+                    },
+                    "instructions": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "description": "What to decide, in plain language."
+                    },
+                    "criteria": {
+                      "description": "What makes the statement true and what makes it false.",
+                      "type": "object",
+                      "properties": {
+                        "true": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "description": "When the statement is true."
+                        },
+                        "false": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "description": "When the statement is false."
+                        }
+                      },
+                      "required": [
+                        "true",
+                        "false"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "instructions"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A yes/no question, written as a statement that is true or false. Answered with `noul`, the probability from 0 to 1 that the statement is true."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "choice"
+                    },
+                    "instructions": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "description": "What to decide, in plain language."
+                    },
+                    "criteria": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "description": "2 to 255 options. Each key is an option the answer can return, and each value says when it applies."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "instructions",
+                    "criteria"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A pick among named options. Answered with `choice`, the most likely option, with `probabilities` for every option and a `confidence`."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "score"
+                    },
+                    "instructions": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "description": "What to decide, in plain language."
+                    },
+                    "criteria": {
+                      "minItems": 2,
+                      "maxItems": 10,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "description": "Levels, lowest first."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "instructions",
+                    "criteria"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A rating against ordered levels. Answered with `score`, the probability-weighted level counted from 0 at the first level, with `probabilities` for every level and a `confidence`."
+                }
+              ]
+            },
+            "description": "1 to 100 questions, keyed by a name you choose. Each answer is returned under its question's name. Names are 1 to 64 letters, digits, underscores or hyphens."
+          },
+          "decisionPrompt": {
+            "description": "Guidance for every question, such as which company or person the questions are about. Naming the subject by its website keeps the answers about the right entity when others share its name.",
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "additionalProperties": false,
+        "description": "Questions to answer from the search results, such as whether a company is still operating or how well it fits a profile. Answers come back in `decisions.answers` beside the results. They are judged from the top results, at most 20 and no more than numResults. Write the query to find pages about the subject of the questions. Weak evidence spreads the probabilities across the options and lowers the confidence. Treat such an answer as unsettled and check the results before you rely on it. An answer of type `refusal` gives no answer to its question. If a notice says the decisions could not be made, retry the same request. Otherwise the results do not cover the question, and a more specific query or a higher numResults may answer it."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "query"
+    ]
+  }
+}

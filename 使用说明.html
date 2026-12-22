@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>DSH 工具箱 · 安装指南</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f7;color:#233444;font:16px/1.8 "Microsoft YaHei UI",system-ui,sans-serif}
+main{max-width:1050px;padding:32px;margin:auto}header{background:#123542;color:white;padding:34px 40px;border-radius:18px}header p{color:#cae1e7;max-width:735px;margin:8px 0}.brand{font:600 14px/1.6 Consolas,monospace;letter-spacing:.14em;color:#8dedcc}h1{font-size:clamp(28px,4vw,42px);margin:13px 0 5px;line-height:1.4}nav{display:flex;flex-wrap:wrap;gap:6px 22px;padding:19px 8px 0;font-size:15px}a{color:#006956;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+section{border-radius:16px;background:white;border:1px solid #dce4e8;margin:20px 0;padding:26px 32px;scroll-margin:16px}h2{font-size:23px;line-height:1.55;margin:0 0 15px;color:#133744}h2 span{font:600 16px Consolas;color:#148269;margin-right:13px}h3{font-size:17px;color:#0d4b51;margin:21px 0 4px}p{margin:7px 0 13px}p:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:10px 12px;border-bottom:1px solid #e0e8eb;vertical-align:top;overflow-wrap:anywhere}th{background:#edf5f3}td:first-child{width:26%;font-weight:600}tr:last-child td{border:0}li{margin:9px 0}ul,ol{padding-left:1.55em}li::marker{color:#14785d;font-weight:bold}
+code,kbd{background:#eaf2f3;font:500 .95em/1.55 Consolas,"Microsoft YaHei",monospace;overflow-wrap:anywhere;padding:2px 5px;border-radius:5px}kbd{background:#0b6559;color:white;display:inline-block;min-width:28px;text-align:center}pre{padding:14px;background:#f0f5f6;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 Consolas,monospace}
+.note,.warning,blockquote{margin:14px 0 5px;border-left:4px solid #09816c;padding:12px 16px;border-radius:3px 9px 9px 3px;background:#eaf7f2}.warning{border-color:#bf7815;background:#fff4d8}blockquote{border-color:#61839b;background:#eff4f8;user-select:all}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.cards div{border-radius:10px;padding:15px;background:#edf5f3}.cards small{display:block;font:600 14px Consolas;color:#226958;margin:0 0 8px}.cards b{display:block;font-size:18px;margin:2px 0 6px}.cards p{font-size:14px}footer{font-size:14px;color:#455e6c}footer a{display:inline-block;margin-right:14px}
+@media(max-width:670px){main{padding:12px}section,header{padding:20px 16px}.cards{grid-template-columns:1fr}body{font-size:15px}td,th{padding:8px 5px}section{margin:13px 0}nav{gap:6px 15px}}
+@media print{header,header p,.brand,kbd,body{background:white;color:black}main,header,section{padding:0}section{border:0}nav{display:none}h2,h3{break-after:avoid}li,p,tr,pre,.cards{break-inside:avoid}body{font-size:10.5pt}}
+</style></head>
+<body><main id="top">
+<header><div class="brand">DSH TOOLKIT　/　WINDOWS　/　2.0 RC3</div><h1>新电脑安装与验收指南</h1><p>用一个菜单管理联网搜索、双账号聊天和积分调度。先选择需要的功能，完成一项后再接入下一项。保留原有的模型和网页获取提供方。</p></header>
+<nav><a href="#choose">选择路线</a><a href="#start">准备</a><a href="#components">安装与更新</a><a href="#search">搜索</a><a href="#native">已有网关</a><a href="#new">新建网关</a><a href="#credits">积分调度</a><a href="#check">验收</a><a href="#undo">停用与恢复</a><a href="#trouble">排错</a></nav>
+<section id="choose"><h2><span>01</span>选择安装路线</h2>
+<div class="cards"><div><small>01　SEARCH</small><b>只给 DSH 加搜索</b><p>选 1 双引擎或 2 仅 Exa，之后选 3。无需 Docker、Cockpit 或 Sub2API。</p></div>
+<div><small>02　EXISTING</small><b>已有双账号网关</b><p>选 7 自动检测并复用，选 6 可指定目录。完成后选 9。要按余额选择账号，继续选 8。</p></div>
+<div><small>03　WINDOWS x64</small><b>从零新建双账号</b><p>建议选 7。缺少网关时自动部署原生服务，无需 Docker。完成双登录和在线验收后，选 8 和 9。</p></div></div>
+<p>如需三项功能，建议按 <b>1 → 3 → 6 或 7 → 8 → 9</b> 操作。每次选择后按回车。确认提示中输入 <kbd>y</kbd> 同意，直接回车会取消当前动作或使用标明的默认值。</p>
+<div class="warning"><b>验证范围</b>　Windows 原生网关已通过全新安装、服务启停和数据保留测试。两号通过国际站 CLI 独立登录的功能仍为实验项。每台新电脑都要单独授权并验证模型可用性。CLI 适配器只接收文本，答复可能整段出现。已有适配器支持图片或原生工具协议时，可继续用菜单 6 接入。</div>
+</section>
+<section id="start"><h2><span>02</span>准备新电脑</h2>
+<ol><li>安装 <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a> 桌面版并启动一次。先确认能正常聊天。保存正在进行的工作，再从托盘彻底退出 DSH。</li>
+<li>把整个 ZIP 解压到普通文件夹。不要在压缩包预览中直接运行。双击 <code>Start.cmd</code>，核对显示的用户目录和 DSH 版本。请用日常运行 DSH 的用户打开。</li>
+<li>已验证环境为桌面版 <code>0.3.0-rc.2</code> 和内置 Node.js <code>24.22.3</code>。搜索与网关均使用当前电脑的安装路径。一般无需另装 Node.js、npm 或 Python。</li></ol>
+<p>自定义安装位置时，在解压目录打开 PowerShell，按实际路径执行下方命令。安装根目录下应包含 <code>resources</code>。</p>
+<pre>$env:DSH_DESKTOP_DIR = 'D:\Apps\DeepSeek Harness'
+.\Start.cmd</pre>
+<p>工具读取 <code>DSH_HOME</code>，未指定时使用 <code>%USERPROFILE%\.dsh</code>。修改前会备份桌面配置。已有同名的定制组件会被保护，请勿在原电脑上重复安装。安装前确保电脑时间准确。</p>
+</section>
+<section id="components"><h2><span>02+</span>可选组件安装与更新</h2>
+<p>如果只需要搜索，直接跳到<a href="#search">下一节</a>。如果要双账号聊天或积分调度，可直接选 <kbd>7</kbd> 和 <kbd>8</kbd>，安装助手会先检测本机。已有的兼容安装会被复用。</p>
+<table><thead><tr><th>入口</th><th>适合的情况</th></tr></thead><tbody>
+<tr><td><kbd>15</kbd> 本机检测</td><td>同时列出两个组件的本机版本、已验证的安装版本及可用状态。直接回车返回。不会向 GitHub 查询版本或改动账号。</td></tr>
+<tr><td>15 → 1</td><td>只准备 Sub2API。兼容时显示复用提示。未发现时询问是否安装并启动原生服务。此时不注册聊天线路，不自动登录。稍后选 7 继续。</td></tr>
+<tr><td>15 → 2</td><td>只准备 Cockpit Tools。缺少客户端时可按提示指定现有 CLI，或确认自动下载安装。无须先接入聊天或调度。安装后打开桌面端，登录两个国际站账号。</td></tr>
+<tr><td><kbd>16</kbd> 检查更新</td><td>查询两个项目的 GitHub 稳定发布，分别显示本机、工具箱验证版与上游稳定版。网络失败时显示暂时无法确认。可以继续使用兼容的本地程序。</td></tr>
+</tbody></table>
+<h3>怎样选择升级</h3>
+<p>工具箱不会定时检查或自动追新。菜单 16 如列出可升级项，输入其中一个编号，核对版本，再按提示输入 <kbd>y</kbd>。直接回车不执行升级。一次只处理一个组件。没有列出可升级项时无需操作。上游版本高于验证版时仅提供发布页，待新版工具箱完成适配后再升级。已装版本更高时不会自动降级。</p>
+<ol><li><b>工具箱原生 Sub2API</b>　支持由本工具管理、归档记录和程序校验均通过的 0.2.28 升至 0.2.29。退出 DSH，选 11 停机。准备足够空间容纳整份原生数据和新程序，选 16。助手先检查停机状态、校验原包，再创建完整冷备份并逐文件核验。仅更新网关程序与安装记录。成功后选 10 启动，再选 9 验收。外部服务和 Docker 请使用原部署方式维护。</li>
+<li><b>恢复原生网关</b>　如更新后启动异常，先停机。确认三个服务全部停止，保留故障目录并改名，将本次成功备份的整个 <code>native-cold-…</code> 目录恢复为原位置的 <code>native</code>，再选 10 和 9。不要混用不同版本的数据库文件。恢复会回到备份时点，务必另存更新后的数据。备份内含管理凭据，不能分享。</li>
+<li><b>Cockpit Tools</b>　仅对可确认由当前用户安装的符合条件的旧版开放升级。先备份个人数据，完全退出桌面端和托盘，再选择升级到 1.6.5。完成后重新打开并核对账号和余额。菜单 9 可预览积分。未识别的安装请使用原安装方式维护。</li></ol>
+<div class="warning"><b>下载校验</b>　Cockpit Tools 1.6.5 官方 Windows 安装器约 53 MB，没有 Authenticode 签名。确认安装后，助手校验固定 SHA-256 并运行安装器。若系统拦截请停止并检查来源，不要关闭安全防护。<br>SHA-256　<code>b56f5cad3322f5196a748dbf3adb2a81ed4643ca08ca99e33f431917d829cae1</code></div>
+<h3>只读命令</h3><p>在已解压目录的 PowerShell 运行下列任一命令。第一条检查本机，第二条额外查询两个项目的 GitHub 稳定发布。均不会写入 DSH 配置或请求聊天。</p>
+<pre>.\Start.cmd --components
+.\Start.cmd --check-updates</pre>
+</section>
+<section id="search"><h2><span>03</span>绑定联网搜索</h2>
+<ol><li>选 <kbd>1</kbd> 下载并校验 CodeBuddy Code 2.191.3。见到登录菜单时用方向键选择 <b>Log in via International Site</b>，在浏览器确认要使用的账号。授权后在命令行输入 <code>/exit</code> 返回。</li>
+<li>核对显示的登录名前缀，再按 y 绑定。选择积分较多的账号即可。搜索固定一个账号，聊天调度不会替它换号。若登录错误，选 <kbd>4</kbd>，必要时用 <code>/logout</code> 和 <code>/login</code> 更换登录。</li>
+<li>选 <kbd>3</kbd> 检查登录与搜索，可选两次实际 Exa 查询。若不打算使用 WorkBuddy，选 <kbd>2</kbd>。Exa 使用公开 MCP 免密钥额度，可能限流。</li></ol>
+<p>海外、英文来源优先 Exa，中文资料优先 WorkBuddy AI 国际版。Exa 不可用、限额或没有有效来源时，双引擎可改用 WorkBuddy。WorkBuddy 明确返回积分不足时，允许回退至尚未尝试过的 Exa。登录失效或身份不符时会停止提交给 WorkBuddy。</p>
+<p>可指定“只用 Exa”或“只用 WorkBuddy AI”。后者会扣积分。一次代搜限制一次 Lite 检索，一条聊天消息仍可能产生多次搜索请求。<a href="搜索说明.html">查看搜索详解与高级筛选示例</a></p>
+</section>
+<section id="native"><h2><span>04</span>接入已有 Windows 网关</h2>
+<p>先启动已有的网关，再选 <kbd>7</kbd> 自动查找。支持接口检查通过的稳定 0.2.x 版。核对路径后确认复用。取消后不会另装。选 <kbd>6</kbd> 可输入已有 Sub2API 根目录，也可在启动前将 <code>DSH_SUB2API_DIR</code> 指向它。工具只认当前 Windows 用户明确选择的本机回环网关，校验监听进程、三个分组的连接文件和三把本地密钥能否列出目标模型。不会替换网关数据库、账户或原有上游程序。</p>
+<table><thead><tr><th>应有文件</th><th>用途</th></tr></thead><tbody>
+<tr><td><code>app\sub2api.exe</code></td><td>必须与所选目录的实际本机监听进程一致。已验证版本为 0.2.29。</td></tr>
+<tr><td><code>config\deepseek-auto-api.json</code></td><td>自动组描述。含 gateway_base_url、group_id、account_ids、sub2api_api_key。两个账号按 A、B 顺序填写。</td></tr>
+<tr><td><code>config\deepseek-api.json</code> 与 <code>config\deepseek-imported-api.json</code></td><td>分别为手动 A、B，含 gateway_base_url、group_id、account_id、bridge_base_url、sub2api_api_key。各组只有一个账号。</td></tr>
+<tr><td><code>config\sub2api.env</code></td><td>只有积分调度使用其中的 ADMIN_EMAIL 和 ADMIN_PASSWORD，值均留在该电脑。</td></tr>
+</tbody></table>
+<p>三个分组均需支持 <code>deepseek-v4.1-flash</code>。每个网关上游必须为 OpenAI 兼容 API Key 类型，且只属于自己的手动组和共同自动组。请确认其实际使用的国际站账号，确保与后面选择的 Cockpit 账号一一对应。</p>
+<p>安装器会询问是否设为默认聊天线路。按回车保留原默认模型。选 y 后可直接使用自动线路。选 <kbd>9</kbd> 检查三条线路的模型列表。已有网关仍由其原来的启动器管理，菜单 10 和 11 只操作本助手新建的服务。</p>
+</section>
+<section id="new"><h2><span>05</span>新电脑推荐 Windows 原生部署</h2>
+<p><b>选 7 即可，无需安装 Docker Desktop、WSL 或开启虚拟化。</b> 未找到兼容部署且经确认后，工具按顺序启动 PostgreSQL、Redis 和 Sub2API，再接入两条授权的聊天线路。所有组件只绑定本机回环地址。建议至少预留 3 GB 空间供下载、解压、账号数据及后续运行使用。</p>
+<table><thead><tr><th>服务</th><th>端口和来源</th></tr></thead><tbody>
+<tr><td>PostgreSQL 18.6-4</td><td>15432。<a href="https://www.postgresql.org/download/windows/">PostgreSQL 指引的 EDB Windows 二进制包</a>。初始化为独立数据库，使用随机生成的本机密码。</td></tr>
+<tr><td>Redis 8.12.2</td><td>16379。<a href="https://github.com/redis-windows/redis-windows/releases/tag/8.12.2">社区维护的 Windows x64 MSYS2 移植版</a>。保留会话缓存，使用独立密码。</td></tr>
+<tr><td>Sub2API 0.2.29</td><td>18090。<a href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.29">项目发布的 Windows amd64 版本</a>。工具检查本机进程路径和监听地址，遇到冲突停止安装。</td></tr>
+<tr><td>双登录适配器</td><td>18191 和 18192。仅接受已授权的本机请求。每次提交对话前检查当前 CLI 身份。</td></tr>
+</tbody></table>
+<h3>第一次安装</h3>
+<ol><li>选 <kbd>7</kbd> 并确认。三份服务压缩包合计约 441 MB，CLI 另计。程序验证 SHA-256 后解压，保留所需组件和许可。Windows 需有系统自带的 tar.exe。中文路径首次初始化时，可能临时映射一个空闲盘符用于访问 PostgreSQL 公开引导文件，完成后自动断开。</li>
+<li>按界面提示打开 <a href="http://127.0.0.1:18090/">本机 Sub2API 控制台</a>。在文件资源管理器打开工具显示的 <code>native\admin.env</code>（Docker 模式为 <code>stack\admin.env</code>），仅在本机查看 ADMIN_EMAIL 和 ADMIN_PASSWORD。登录后亲自阅读并处理服务条款，确认接受后再返回菜单。不要上传或转发此文件。</li>
+<li>分别在两个 CLI 窗口授权国际版账号 A、B，每次确认浏览器账号后授权，并输入 <code>/exit</code>。安装器依次检查 A、B、再查 A，还会核对原搜索账号。出现串号会停止。账号绑定后不能直接用另一个账号替换原账号。</li>
+<li>工具验证本机适配器身份和连通性，配置自动组和两个手动组。专用实例的管理员本地记账余额为零时，会增加 1000 个本地记账单位。此值与 WorkBuddy 实际积分无关，不能用于充值。原有网关不会接受这项改动。</li>
+<li><b>在线验收会消耗积分。</b> 在网关空闲时确认执行四轮极短的公开测试。手动 A 和 B 必须各命中相应账号，随后同一自动会话连续两轮必须命中同一账号。通过后才能写入 DSH。取消或失败会保留已建的服务及账号，方便检查后重试。</li>
+<li>按个人偏好选择是否设为默认模型。之后可选 <kbd>8</kbd> 配置调度，选 <kbd>9</kbd> 检查线路，再启动 DSH。退出助手菜单后，服务继续在后台运行。</li></ol>
+<h3>以后开机</h3><p>原生模式不注册开机自启或 Windows 系统服务。重启后打开工具箱，选 <kbd>10</kbd>，再启动 DSH。需积分调度时另开 Cockpit Tools 并收进托盘。停止服务前先结束会话，选 <kbd>11</kbd>，下次重启会保留原数据。若中途取消首次授权，回到菜单 7 继续。</p>
+<h3>多台电脑复用下载</h3><p>可以把下列三个原版 ZIP 文件放到 <code>Start.cmd</code> 同级新建的 <code>downloads</code> 文件夹，保持原文件名。再把整个解压目录复制到另一台电脑。安装器会优先读取并校验，缺失项才联网下载。还可以按需放入同目录的 <a href="https://github.com/jlcodes99/cockpit-tools/releases/download/v1.6.5/Cockpit.Tools_1.6.5_x64-setup.exe">Cockpit.Tools_1.6.5_x64-setup.exe</a>。也可将环境变量 <code>DSH_NATIVE_CACHE</code> 设为存放原文件的文件夹。CLI、账号授权和搜索仍可能联网。</p>
+<ul><li><a href="https://github.com/Wei-Shaw/sub2api/releases/download/v0.2.29/sub2api_0.2.29_windows_amd64.zip">sub2api_0.2.29_windows_amd64.zip</a></li><li><a href="https://get.enterprisedb.com/postgresql/postgresql-18.6-4-windows-x64-binaries.zip">postgresql-18.6-4-windows-x64-binaries.zip</a></li><li><a href="https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64-msys2.zip">Redis-8.12.2-Windows-x64-msys2.zip</a></li></ul>
+<h3>已有 Docker 环境时的选项</h3>
+<p>如已使用 <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a>、Linux 容器和 Compose V2，可改选 <kbd>14</kbd>。之后的授权和调度步骤相同。重启后需先启动 Docker Desktop，再选 10。原生与容器部署共用网关端口，请在首次安装时二选一。旧版已创建的 Docker 部署仍由 10 和 11 管理，不会自动迁移数据。</p>
+<div class="warning">CLI 桥接会把本轮所需的对话历史和工具说明传给国际站。请只在有权使用的账户、数据和模型范围内启用。部署使用独立的本机管理凭据，网关允许向本机 HTTP 服务发送请求，请勿把管理端口、容器或适配器暴露到外部网络。</div>
+</section>
+<section id="credits"><h2><span>06</span>用 Cockpit Tools 调度积分</h2>
+<ol><li>选 <kbd>8</kbd> 时会先检查与 DSH 同一用户下的 Cockpit Tools 及其 CLI。兼容的 1.6.x 稳定版可以复用，缺少时可确认自动安装 <a href="https://github.com/jlcodes99/cockpit-tools/releases/tag/v1.6.5">已验证的 1.6.5</a>。也可提前选 15 → 2。登录两个 <b>WorkBuddy AI 国际版</b>账号，确认两个余额均可刷新。桌面端可最小化到托盘。</li>
+<li>启用前两条专用上游的网关优先级应为 0 和 0。若已有其他调度器请保持原状，不要让两套程序同时改动。关闭 DSH，启动网关和 Cockpit。选 <kbd>8</kbd>，自定义安装时按提示提供官方 CLI 文件完整路径。</li>
+<li>新建模式会自动匹配账号。已有网关模式需按网关账号 ID 和对应手动组，分别选 A、B 的 Cockpit 编号。核对无误后确认。两个账号必须不同。工具会检查归属、上游地址和优先级，再读取两号余额。</li>
+<li>选 <kbd>9</kbd> 查看上次首选、采样时间与积分。若选择预览，将使用 Cockpit 缓存模拟决策，不会写回优先级。确认实际命中账号请在 Sub2API 用量记录中查看。</li></ol>
+<table><thead><tr><th>条件</th><th>处理方式</th></tr></thead><tbody>
+<tr><td>首次启用</td><td>优先选剩余积分更多的一方，同分选 A。使用国际站 remainingCredits 汇总，不累加套餐分项。</td></tr>
+<tr><td>余额接近</td><td>差额不足 max(30 积分，较高余额 × 10%) 时保持当前首选。例如 350 对 320，门槛为 35，差 30 不切换。</td></tr>
+<tr><td>领先足够</td><td>连续两次达到或超过门槛，双方采样时间均至少前进 5 分钟，且原首选已驻留 60 分钟，才允许变更。400 对 360 恰好达到 40 分门槛。</td></tr>
+<tr><td>正常追问</td><td>自动线路发送同一会话标识，Sub2API 按 60 分钟会话缓存复用账号，命中时续期。首选驻留与会话续期分别计时。账号异常、限流、长时间空闲和缓存丢失仍可能重新选号。</td></tr>
+<tr><td>数据失效</td><td>有自动线路请求时按需检查，通常至少间隔 5 分钟。Cockpit 完全退出、余额异常或超过 15 分钟未刷新时，保留原有优先级。搜索和手动线路不触发积分调度。</td></tr>
+</tbody></table>
+<div class="note">无需频繁查看余额或手工切换账号。60 分钟是最短驻留时间，到时不会强制切换。修改网关优先级只影响后续择号，不会迁移已经发出的请求。</div>
+</section>
+<section id="check"><h2><span>07</span>装好后如何确认</h2>
+<ol><li>重新启动 DSH，在“设置 → 网页搜索与获取”核对搜索提供方。网页获取应保持原先选择。用 <kbd>3</kbd> 检查搜索，用 <kbd>9</kbd> 查看聊天与积分。</li>
+<li>手动选择聊天自动线路，新建会话并连续发送两条简短消息。从网关用量页查看两轮是否使用同一个账号。再新建会话分别确认 A、B 手动线路。</li>
+<li>当搜索和聊天同时启用时，用下面的消息测试。第一条不会通过本插件调用代搜，聊天模型自身仍可能计费。第二条会使用国际版积分。</li></ol>
+<blockquote>只用 Exa 高级搜索，限定 docs.python.org，找 pathlib 官方文档，再用 web_fetch 读取并给出原文链接。</blockquote>
+<blockquote>只用 WorkBuddy AI 国际版搜索中国政府网的节假日通知，返回原文链接。只发起一次检索。</blockquote>
+<p>若账号登录名、网页来源、模型权限不符合预期，请先停止重试以免重复扣费。模型是否调用工具由模型和当前 DSH 会话权限决定。完整验收范围见同目录的 <code>VERIFICATION.md</code>。</p>
+</section>
+<section id="undo"><h2><span>08</span>停用、恢复与数据位置</h2>
+<p>先结束会话并完全退出 DSH。需要全部还原时依次执行以下步骤。只恢复搜索可直接选 5。</p>
+<table><tbody><tr><td>12　停用调度</td><td>保持网关在线，恢复两个账号原有优先级 0/0，再撤销调度注册。若检测到人为改动则暂停，避免覆盖。</td></tr>
+<tr><td>13　撤销聊天</td><td>移除本工具管理的三条线路和对应密钥，保留已有模型与网关数据。若此后编辑过组件区域，工具会保护当前配置。</td></tr>
+<tr><td>11　停止服务</td><td>停止本工具创建的 Windows 原生服务或容器以及本机适配器，保留数据和登录状态。不操作外部网关。</td></tr>
+<tr><td>5　恢复搜索</td><td>撤销本工具的搜索注册，保留原有网页读取。不会自动退出 WorkBuddy 登录。</td></tr></tbody></table>
+<p>桌面配置在 <code>profiles\desktop\cordis.patch.yml</code>，备份在 <code>backups</code>。工具数据在 <code>plugin-data\dsh-search-kit</code>，模型密钥由 DSH 内置凭据组件保管。以上路径均相对于 DSH 数据目录。保留安装 ZIP 用于日后管理。</p>
+<p><b>换机只带发布 ZIP。</b> 不要打包用户目录、管理环境文件、登录状态、凭据文件、备份或数据库卷。停用不会删除所有登录与持久化数据，如需转让电脑应退出账号并在相应服务撤销授权。</p>
+</section>
+<section id="trouble"><h2><span>09</span>常见问题</h2>
+<h3>桌面版已装过此前的定制插件</h3><p>工具看到同名组件会保护原设置。旧版独立调度继续使用原有查看器。此工具不会自动接管旧插件。菜单 5、12、13 只负责此工具自己注册的配置。</p>
+<h3>Windows 原生服务未启动</h3>
+<p>确保 15432、16379、18090、18191 和 18192 端口未被占用。工具不会关闭其他程序。查看 <code>plugin-data\dsh-search-kit\native\logs</code> 里的本机日志，分享前脱敏。若下载校验失败，请核对原始文件名和哈希，不要关闭校验。初始化中断后重新选 7。既有库被检测到不兼容时请先备份，避免手工覆盖。</p>
+<p>安装后不要移动 <code>native</code> 目录或把它带到其他电脑。服务停止后可备份该目录，包含机密凭据须保存在受保护的位置。工具不会删除数据库，计划清理时先依次撤销调度、聊天并停止服务。</p>
+<h3>提示 Docker 或容器连接失败</h3><p>确认 Docker Desktop 已启动、使用本地 Linux 容器，端口没有冲突。若容器不能通过 host.docker.internal 连接本机，请先检查 Docker 网络。请勿为通过测试而关闭防火墙或把监听地址改成所有网卡。</p>
+<h3>CLI 无法登录或模型不可用</h3><p>检查网络能否访问 npm 官方仓库和国际站。CLI 需能使用指定的 DeepSeek 模型。安装助手不会自动降级成其他模型。若国际站客户端共享了两个登录、模型不在额度内或不允许独立登录，请改用已授权的现有网关。</p>
+<h3>调度不变或无法还原</h3><p>检查 Cockpit 托盘、两个账号刷新时间、网关分组和优先级。若在安装后手工编辑过相关设置，请将当前配置和备份做差异对照，保留后来新增的模型。不要把旧备份直接覆盖到新配置上。</p>
+</section>
+<footer><a href="#top">回到开头</a><a href="https://exa.ai/docs/reference/exa-mcp">Exa MCP</a><a href="https://www.workbuddy.ai/docs/zh/cli/quickstart">国际版 CLI</a><a href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.29">Sub2API 0.2.29</a><a href="https://github.com/jlcodes99/cockpit-tools/blob/v1.6.5/README.md?plain=1#L443-L478">Cockpit CLI</a></footer>
+</main></body></html>

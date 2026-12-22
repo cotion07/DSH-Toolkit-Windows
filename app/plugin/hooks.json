@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../plugin/guard.mjs",
+            "timeout": 6
+          }
+        ]
+      }
+    ]
+  }
+}
