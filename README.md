@@ -2,9 +2,13 @@
 
 为 DeepSeek Harness 桌面版提供三个可独立管理的本地组件，支持 Exa 和 WorkBuddy AI 国际版搜索、Sub2API 双账号聊天，以及基于 Cockpit Tools 的积分调度。
 
-**2.0.0-rc.3 · Windows x64**。已在 DeepSeek Harness 0.3.0-rc.2 环境下验证桌面配置和原生适配器。Windows 原生网关已验证安装、启动与重启。双 CLI 登录和 Docker 部署仍需在目标电脑上验收。仓库与服务商没有官方隶属关系。
+**2.0.0-rc.4 · Windows x64**。已在 DeepSeek Harness 0.3.0-rc.2 环境下验证桌面配置和原生适配器。Windows 原生网关已验证安装、启动与重启。双 CLI 登录和 Docker 部署仍需在目标电脑上验收。仓库与服务商没有官方隶属关系。
 
 [安装手册](./使用说明.html) · [搜索详解](./搜索说明.html) · [验收记录](./VERIFICATION.md) · [安全说明](./SECURITY.md) · [外部依赖](./THIRD_PARTY.md)
+
+## 搜索容错
+
+双引擎支持双向切换，每个检索词至多切换一次。WorkBuddy 的模型请求被拒绝、服务异常、搜索超时、积分不足、缺少可核验的 WebSearch 记录或筛选后无来源时，允许尝试 Exa。明确要求只用某个引擎、身份或权限检查失败、取消任务时不切换。回退可能把同一公开检索词交给两个服务。WorkBuddy 超时仍可能消耗积分。默认不更换原有模型或搜索账号。
 
 ## 选择安装方式
 

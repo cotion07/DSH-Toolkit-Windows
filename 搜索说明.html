@@ -13,12 +13,12 @@ footer,small{font-size:14px;color:#4c656a}footer{padding:0 5px}footer a{display:
 @media(max-width:620px){main{padding:14px}header,section{padding:20px 16px}nav{gap:5px 14px}section{margin:6px 0 15px}td,th{padding:8px 5px}td:first-child{width:30%}body{font-size:15px}}
 @media print{body,header,header p,.label,kbd{background:white;color:black}main{padding:0}header,section{padding:12px 0;margin:8px;border:none}nav,header:before{display:none}tr,p,blockquote,li{break-inside:avoid}h2,h3{break-after:avoid}body{font-size:11pt}a{color:inherit}}
 </style></head><body><main>
-<header><div class="label">DSH TOOLKIT &nbsp; / &nbsp; SEARCH &nbsp; / &nbsp; 2.0 RC3</div>
+<header><div class="label">DSH TOOLKIT &nbsp; / &nbsp; SEARCH &nbsp; / &nbsp; 2.0 RC4</div>
 <h1>在新电脑上给 DSH 加联网搜索</h1>
 <p>海外资料优先用 Exa，中文资料优先用 WorkBuddy AI 国际版。也可以只启用 Exa，免登录，避免使用 WorkBuddy 积分。</p></header>
 <nav><a href="使用说明.html">返回工具箱指南</a><a href="#install">首次安装</a><a href="#check">验证</a><a href="#route">选用引擎</a><a href="#menu">菜单与还原</a><a href="#fix">排查问题</a><a href="#data">数据与版本</a></nav>
 <section id="install"><h2><span>01</span>首次安装</h2>
-<p>准备一台安装了 <strong>DeepSeek Harness 桌面版</strong>的 Windows 电脑，先确认 DSH 已能正常聊天。用日常运行 DSH 的 Windows 用户操作。只需带走 <code>DSH-Toolkit-Windows-2.0.0-rc.3.zip</code>，无需复制旧电脑的用户目录。</p>
+<p>准备一台安装了 <strong>DeepSeek Harness 桌面版</strong>的 Windows 电脑，先确认 DSH 已能正常聊天。用日常运行 DSH 的 Windows 用户操作。只需带走 <code>DSH-Toolkit-Windows-2.0.0-rc.4.zip</code>，无需复制旧电脑的用户目录。</p>
 <ol>
 <li><b>先打开一次 DSH，再完全退出。</b> 如有托盘图标，从托盘退出。解压整个 ZIP 到本机普通文件夹，保持 <code>app</code> 与 <code>Start.cmd</code> 在同一层。</li>
 <li><b>双击 <code>Start.cmd</code>。</b> 检查显示的 DSH 版本和配置位置。输入 <kbd>1</kbd> 后回车，确认时输入 <kbd>y</kbd>。只用 Exa 请选 <kbd>2</kbd>，确认后直接跳到第 5 步。</li>
@@ -44,7 +44,7 @@ footer,small{font-size:14px;color:#4c656a}footer{padding:0 5px}footer a{display:
 <tr><td>海外、英文资料</td><td>优先 Exa。可直接说“请查英文官网，中文回答”。</td></tr>
 <tr><td>中文资料</td><td>优先使用绑定的 WorkBuddy AI 国际版账号。中英文混合时，明确说明来源地区或引擎更可靠。</td></tr>
 <tr><td>Exa 受限或没有有效来源</td><td>Exa 限流、额度不足、服务异常或没有通过筛选的网址时，允许改用 WorkBuddy。结果是否符合需求仍要核对原文。</td></tr>
-<tr><td>WorkBuddy 积分不足</td><td>若这轮未尝试过 Exa，且允许用 Exa，可回退一次。登录失效或账号不符时停止提交给 WorkBuddy，避免误用其他账号。</td></tr>
+<tr><td>WorkBuddy 无法完成检索</td><td>当积分不足、推理参数不兼容、服务异常、检索超时、缺失可配对的 WebSearch 记录或没有可核验网址时，可回退到未尝试过的 Exa。不会采纳模型直接写出的链接。登录和权限检查失败、账号不符或用户取消时停止。</td></tr>
 <tr><td>明确指定</td><td>说“只用 Exa”或“只用 WorkBuddy AI”可限制本次搜索。“优先用 Exa”仍允许回退。希望始终禁用代搜，请选菜单 2。</td></tr>
 <tr><td>高级筛选</td><td>Exa 支持域名、日期等条件。回退到 WorkBuddy 时使用普通 Lite 搜索，继续过滤域名，部分日期和地区条件需核实。</td></tr>
 </tbody></table>
@@ -69,6 +69,9 @@ footer,small{font-size:14px;color:#4c656a}footer{padding:0 5px}footer a{display:
 <p>已设置 <code>DSH_HOME</code> 的用户需要确保启动助手与桌面版使用同一数据目录。若版本不兼容，先核对桌面版是否带有完整 Node.js 运行时。</p>
 <h3>下载卡住或登录界面无法打开</h3>
 <p>请检查对 <code>registry.npmjs.org</code> 和国际站的访问，预留约 1 GB 可用空间。下载中断时程序会自动重试，服务端支持分段请求时可在本轮续传。仍有问题可先装仅 Exa。CLI 启动或单次 Lite 校验失败时，检查 Git for Windows 和 Git Bash，重启助手后再试。</p>
+<h3>某个引擎失败后会发生什么</h3>
+<p>同一检索词最多请求每个引擎一次。两个服务都没有合格来源时，会给出原因并返回空列表，不会在二者间反复请求。多条不同检索词分别计数。示例中的单次调用不代表整轮聊天的总积分。</p>
+<p>DSH 桌面版默认给网页搜索 30 秒。双引擎模式下，先走 WorkBuddy 时预留 18 秒给它、9.5 秒给 Exa。先走 Exa 时分别给 Exa 11.5 秒、WorkBuddy 16 秒。实际时长也受 DSH 总时限和中断影响。超时可能已经扣费。诊断只显示可识别的错误类型，服务端未提供详情时显示缺少可验证记录。</p>
 <h3>没有结果或提示额度不足</h3>
 <p>先选 3 诊断。确认能访问 <code>mcp.exa.ai</code>，并查看当前模式及账号。Exa 限流时可稍后重试。网页读取出现 403 或 503 时，可换一个公开网址验证。搜索成功不代表任意网站都会允许读取。</p>
 <h3>提示已有同名插件或无法自动还原</h3>

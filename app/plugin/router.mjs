@@ -51,7 +51,7 @@ const chineseSource=/(?:简体中文|繁体中文|中文|中国大陆|国内|境
 export function choose(query,question='',force=false,options={}){
  const instruction=question.slice(0,4000).normalize('NFKC');
  const q=query.trim().normalize('NFKC');
- const noWB=refuseWB.test(instruction)||refuseWB.test(q)||/(?:仅用|只用|只允许|只能用|仅限|只使用)\s*exa\b|\bexa only\b/i.test(instruction+' '+q);
+ const noWB=refuseWB.test(instruction)||refuseWB.test(q)||/(?:仅用|只用|只允许|只能用|仅限|只使用)\s*exa\b|仅使用\s*exa\b|只能使用\s*exa\b|\b(?:only (?:use )?exa|exa only)\b/i.test(instruction+' '+q);
  const noExa=forbidExa.test(instruction)||forbidExa.test(q);
  const pick=(engine,why)=>({engine,why,noWB,noExa});
  if(noWB&&noExa)throw Error('本次要求同时排除了两个搜索服务，未发起联网搜索。');
@@ -72,8 +72,21 @@ export function choose(query,question='',force=false,options={}){
  if(/(?:美国|英国|日本|欧洲|德国|法国|韩国|加拿大|澳大利亚|海外|境外|国外|全球|外网)/.test(q))return pick('exa','海外主题');
  return /\p{Script=Han}/u.test(q)?pick('wb','中文检索词'):pick('exa','非中文检索词');
 }
+const wbFailures=new Map([
+ ['wb-credit','WorkBuddy AI 国际版积分不足'],
+ ['wb-effort','WorkBuddy AI 当前模型不支持请求的推理强度'],
+ ['wb-timeout','WorkBuddy AI 搜索超时'],
+ ['wb-network','WorkBuddy AI 服务连接失败'],
+ ['wb-unavailable','WorkBuddy AI 服务暂不可用'],
+ ['wb-tool','WorkBuddy AI 的 WebSearch 执行失败'],
+ ['wb-record','WorkBuddy AI 没有返回可验证的 WebSearch 工具记录'],
+ ['wb-empty','WorkBuddy AI 没有符合条件的可核验网址']
+]);
 export class SearchFailure extends Error {
- constructor(kind,wait=0){ super(kind);this.kind=kind;this.wait=wait }
+ constructor(kind,wait=0,usage){
+  super(wbFailures.get(kind)??kind);this.kind=kind;this.wait=wait;
+  if(usage?.creditStatus==='known'&&Number.isFinite(usage.credits))this.credits=usage.credits;
+ }
 }
 export function createRouter({exa,workbuddy,now=Date.now,exaOnly=false}){
  let cooldown=0;
@@ -89,11 +102,15 @@ export function createRouter({exa,workbuddy,now=Date.now,exaOnly=false}){
   const count=Math.max(1,Math.min(100,Math.trunc(Number(options.numResults)||5)));
   const args={...options,query:q,numResults:count};
   function result(sources,info){return {content:info,sources:sources.slice(0,count),truncated:sources.length>count}}
+  // DSH's built-in web search deadline is 30 s for the whole batch.
+  // Reserve time for the other engine. Never relax the parent abort signal.
   let reason=why;
+  const exaMs=noWB?15500:engine==='exa'?11500:9500;
+  const wbMs=noExa?27000:engine==='wb'?18000:16000;
   async function tryExa(trigger){
    if(now()<cooldown)reason='Exa 限流冷却';
    else try{
-    const data=await exa(args,advanced,signal);
+    const data=await exa(args,advanced,signal,exaMs);
     signal?.throwIfAborted();
     const rows=validSources(data,options);
     if(rows.length&&pertinent(rows,q))return result(rows,'Exa '+(advanced?'高级搜索':'普通搜索')+'（'+trigger+'）');
@@ -114,25 +131,27 @@ export function createRouter({exa,workbuddy,now=Date.now,exaOnly=false}){
   const key=JSON.stringify([q,options.includeDomains,options.excludeDomains,options.startPublishedDate,options.endPublishedDate,options.userLocation]);
   let job=running.get(key);
   if(!job){
-   job=workbuddy(args,signal).finally(()=>running.delete(key));
+   job=Promise.resolve().then(()=>{signal?.throwIfAborted();return workbuddy(args,signal,wbMs)}).finally(()=>running.delete(key));
    running.set(key,job);
   }
-  let reply;
-  try{reply=await job}
-  catch(e){
+  async function fallback(e){
    signal?.throwIfAborted();
-   if(!(e instanceof SearchFailure)||e.kind!=='wb-credit')throw e;
-   const cause='WorkBuddy AI 国际版积分不足';
+   // Only classified provider failures can switch. Keep account, guard and cancellation errors fatal.
+   if(!(e instanceof SearchFailure)||!wbFailures.has(e.kind))throw e;
+   const cause=wbFailures.get(e.kind)+(Number.isFinite(e.credits)?'，CLI 上报 '+e.credits+' 积分':'');
    if(engine==='exa')return result([],reason+'，'+cause+'。未重复搜索。');
    if(noExa)return result([],cause+'。按要求未调用 Exa。');
    return await tryExa(cause+'，回退 Exa')??result([],cause+'，'+reason+'。未重复搜索。');
   }
+  let reply;
+  try{reply=await job}catch(e){return fallback(e)}
   const {sources,usage}=reply;
   signal?.throwIfAborted();
   const rows=validSources(sources,options);
+  if(!rows.length)return fallback(new SearchFailure('wb-empty',0,usage));
   const cost=usage?.creditStatus==='known'&&Number.isFinite(usage.credits)?'，本轮 CLI 上报 '+usage.credits+' 积分':'，积分未完整上报';
   const hint=(advanced&&(options.startPublishedDate||options.endPublishedDate||options.userLocation||options.category||options.decisions||options.maxAgeHours!=null))?'。WorkBuddy 仅作普通搜索，请核对日期、地区等筛选条件':'';
-  return result(rows,'WorkBuddy AI 国际版 · Lite（'+reason+cost+'）'+hint+(rows.length?'':'。没有符合条件的可核验网址'));
+  return result(rows,'WorkBuddy AI 国际版 · Lite（'+reason+cost+'）'+hint);
  }
 }
 

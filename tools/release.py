@@ -12,7 +12,7 @@ COMMON+=['app/'+x for x in 'chat.mjs cli-chat.mjs deps.mjs gateway.mjs main.mjs 
 COMMON+=['app/plugin/'+x for x in 'account.mjs exa-schema.json exa.mjs guard.mjs hooks.json index.mjs package.json router.mjs workbuddy.mjs'.split()]
 COMMON+=['app/priority/'+x for x in 'chat-priority.mjs gateway.mjs index.mjs route.mjs worker.mjs'.split()]
 SOURCE=COMMON+['.gitignore','.gitattributes','.github/workflows/test.yml','package.json','README.md','tools/release.py']
-SOURCE+=['tests/'+x for x in 'cli-chat.test.mjs desktop.mjs gateway.test.mjs integration.mjs native.test.mjs native-fetch.test.mjs native-smoke.mjs priority.test.mjs cockpit-setup.test.mjs components.test.mjs existing.test.mjs native-upgrade.test.mjs search.test.mjs'.split()]
+SOURCE+=['tests/'+x for x in 'cli-chat.test.mjs desktop.mjs gateway.test.mjs integration.mjs native.test.mjs native-fetch.test.mjs native-smoke.mjs priority.test.mjs cockpit-setup.test.mjs components.test.mjs existing.test.mjs native-upgrade.test.mjs search.test.mjs search-fallback.test.mjs'.split()]
 PATTERN=re.compile(r'(?i)sk-[a-z0-9_-]{20,}|bearer\s+[a-z0-9._-]{18,}|-----BEGIN [A-Z ]*PRIVATE KEY|eyJ[\w-]{20,}\.|[a-z]:[\\/]+users[\\/]+(?!public[\\/])|workbuddy_ai_[0-9a-f]{64}|[A-Z0-9._%+-]+@(?:gmail|qq|outlook|hotmail)\.com|(?:admin_password|redis_password)=[a-z0-9_.-]{8,}')
 def require(ok,info):
     if not ok:raise ValueError(info)

@@ -20,7 +20,7 @@ function showError(e){
 }
 async function status(m){
  const s=m.inspect(),cfg=m.getCfg();
- say('\n  DSH 工具箱  2.0 RC3  /  Windows');
+ say('\n  DSH 工具箱  2.0 RC4  /  Windows');
  say('  桌面版 '+m.version+'    网页读取 '+(s.web?.config?.fetchProvider||'沿用 DSH 默认'));
  say('  '+m.file);
  say('  搜索   '+(s.conflict?'已有其他同名搜索插件。本工具不会接管。':s.active?(cfg.mode==='dual'&&cfg.pin?'双引擎 · Exa + WorkBuddy AI 国际版':'仅 Exa'):'未安装'));

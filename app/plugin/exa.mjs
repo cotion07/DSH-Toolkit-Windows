@@ -41,8 +41,8 @@ async function payload(res){
  return Buffer.concat(chunks).toString('utf8').trim();
 }
 export function makeExa(send=globalThis.fetch){
- return async (args,advanced,parent)=>{
-  const deadline=AbortSignal.timeout(15500);
+ return async (args,advanced,parent,timeoutMs=15500)=>{
+  const deadline=AbortSignal.timeout(timeoutMs);
   const signal=parent?AbortSignal.any([parent,deadline]):deadline;
   const headers={'Content-Type':'application/json',Accept:'application/json, text/event-stream'};
   async function rpc(id,method,params){

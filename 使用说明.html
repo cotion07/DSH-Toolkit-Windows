@@ -13,7 +13,7 @@ code,kbd{background:#eaf2f3;font:500 .95em/1.55 Consolas,"Microsoft YaHei",monos
 @media print{header,header p,.brand,kbd,body{background:white;color:black}main,header,section{padding:0}section{border:0}nav{display:none}h2,h3{break-after:avoid}li,p,tr,pre,.cards{break-inside:avoid}body{font-size:10.5pt}}
 </style></head>
 <body><main id="top">
-<header><div class="brand">DSH TOOLKIT　/　WINDOWS　/　2.0 RC3</div><h1>新电脑安装与验收指南</h1><p>用一个菜单管理联网搜索、双账号聊天和积分调度。先选择需要的功能，完成一项后再接入下一项。保留原有的模型和网页获取提供方。</p></header>
+<header><div class="brand">DSH TOOLKIT　/　WINDOWS　/　2.0 RC4</div><h1>新电脑安装与验收指南</h1><p>用一个菜单管理联网搜索、双账号聊天和积分调度。先选择需要的功能，完成一项后再接入下一项。保留原有的模型和网页获取提供方。</p></header>
 <nav><a href="#choose">选择路线</a><a href="#start">准备</a><a href="#components">安装与更新</a><a href="#search">搜索</a><a href="#native">已有网关</a><a href="#new">新建网关</a><a href="#credits">积分调度</a><a href="#check">验收</a><a href="#undo">停用与恢复</a><a href="#trouble">排错</a></nav>
 <section id="choose"><h2><span>01</span>选择安装路线</h2>
 <div class="cards"><div><small>01　SEARCH</small><b>只给 DSH 加搜索</b><p>选 1 双引擎或 2 仅 Exa，之后选 3。无需 Docker、Cockpit 或 Sub2API。</p></div>
@@ -53,7 +53,7 @@ code,kbd{background:#eaf2f3;font:500 .95em/1.55 Consolas,"Microsoft YaHei",monos
 <ol><li>选 <kbd>1</kbd> 下载并校验 CodeBuddy Code 2.191.3。见到登录菜单时用方向键选择 <b>Log in via International Site</b>，在浏览器确认要使用的账号。授权后在命令行输入 <code>/exit</code> 返回。</li>
 <li>核对显示的登录名前缀，再按 y 绑定。选择积分较多的账号即可。搜索固定一个账号，聊天调度不会替它换号。若登录错误，选 <kbd>4</kbd>，必要时用 <code>/logout</code> 和 <code>/login</code> 更换登录。</li>
 <li>选 <kbd>3</kbd> 检查登录与搜索，可选两次实际 Exa 查询。若不打算使用 WorkBuddy，选 <kbd>2</kbd>。Exa 使用公开 MCP 免密钥额度，可能限流。</li></ol>
-<p>海外、英文来源优先 Exa，中文资料优先 WorkBuddy AI 国际版。Exa 不可用、限额或没有有效来源时，双引擎可改用 WorkBuddy。WorkBuddy 明确返回积分不足时，允许回退至尚未尝试过的 Exa。登录失效或身份不符时会停止提交给 WorkBuddy。</p>
+<p>海外、英文来源优先 Exa，中文资料优先 WorkBuddy AI 国际版。Exa 不可用、限额或没有有效来源时，双引擎可改用 WorkBuddy。WorkBuddy 积分不足、服务异常、检索超时、模型参数不兼容或没有通过验证的来源时，可交给尚未尝试过的 Exa。每个检索词至多换一次引擎。明确限定单一引擎时不切换。登录失败、身份不符、工具权限问题或主动取消时停止。</p>
 <p>可指定“只用 Exa”或“只用 WorkBuddy AI”。后者会扣积分。一次代搜限制一次 Lite 检索，一条聊天消息仍可能产生多次搜索请求。<a href="搜索说明.html">查看搜索详解与高级筛选示例</a></p>
 </section>
 <section id="native"><h2><span>04</span>接入已有 Windows 网关</h2>

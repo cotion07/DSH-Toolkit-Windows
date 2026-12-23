@@ -44,20 +44,26 @@ export function sourceRows(input){
 export function readTrial(out,err=''){
  let linked=false,usage,failed=false,count=0,mode,insufficient=false;
  const ids=new Set(),sources=[];
+ const errors=[];
+ // Only inspect provider error frames, never treat search terms or arbitrary URLs as evidence.
+ const failedFrame=f=>f.type==='error'||f.type==='result'&&f.is_error||
+  f.type==='assistant'&&(f.isApiErrorMessage||f.error);
  for(const line of out.split(/\r?\n/)){
   let f;
   try{f=JSON.parse(line)}catch{continue}
   if(noCredits(f.error)||f.type==='error'&&noCredits(f.message)||
      f.type==='result'&&f.is_error&&noCredits([f.result,f.errors])||
      f.type==='assistant'&&(f.isApiErrorMessage||f.error)&&noCredits(f.message?.content))insufficient=true;
+  if(failedFrame(f))errors.push(JSON.stringify([f.error,f.message,f.result,f.errors]).slice(0,4096));
   const bill=f._meta?.['codebuddy.ai/turnUsage'];
   if(bill?.kind==='snapshot'&&bill?.total)usage=bill.total;
   for(const b of (Array.isArray(f.message?.content)?f.message.content:[])){
    if(b.type==='tool_use'){
     if(b.name!=='WebSearch')throw Error('WorkBuddy AI 请求了非搜索工具，已拒绝其结果');
-    ids.add(b.id);count++;mode=b.input?.mode??'lite';
+    if(typeof b.id==='string'&&b.id.trim())ids.add(b.id);
+    count++;mode=b.input?.mode??'lite';
    }else if(b.type==='tool_result'&&ids.has(b.tool_use_id)){
-    if(b.is_error){failed=true;insufficient||=noCredits(b.content);continue}
+    if(b.is_error){failed=true;insufficient||=noCredits(b.content);errors.push(JSON.stringify(b.content??'').slice(0,4096));continue}
     linked=true;
     const items=sourceRows(b.content);
     sources.push(...(items.length?items:sourceRows(f.tool_use_result)));
@@ -68,12 +74,18 @@ export function readTrial(out,err=''){
   if(insufficient||err.split(/\r?\n/).some(s=>/^\s*(?:error:|api error:|HTTP 402\b)/i.test(s)&&noCredits(s)))throw new SearchFailure('wb-credit');
   const cost=usage?.creditStatus==='known'?'（本轮 '+usage.credits+' 积分）':'';
   if(/authentication required|not logged in|not authenticated|please log in|unauthorized|please sign in|\/login|未登录|请先登录/i.test(out+err))throw Error('WorkBuddy AI 国际版需要重新登录。请选择 International Site。'+cost);
-  if(failed)throw Error('WorkBuddy AI 的 WebSearch 未成功，未引用模型自写的链接。'+cost);
-  throw Error('WorkBuddy AI 没有返回可验证的 WebSearch 工具记录。'+cost)
+  const errorText=errors.join('\n')+'\n'+err.slice(-1800);
+  if(/(?:permission denied|permission required|not allowed|blocked by|refused by|hook denied|access denied|only one WebSearch|权限不足|禁止调用)/i.test(errorText))
+   throw Error('WorkBuddy AI 拒绝本次工具调用，未自动重试。'+cost);
+  const kind=/reasoning[ _-]effort.{0,90}(?:not supported|unsupported|invalid)|(?:unsupported|invalid).{0,50}reasoning[ _-]effort/i.test(errorText)?'wb-effort':
+   /timed? ?out|ETIMEDOUT|超时/i.test(errorText)?'wb-timeout':
+   /ECONN|ENOTFOUND|EAI_AGAIN|fetch failed|network error|socket hang up/i.test(errorText)?'wb-network':
+   failed?'wb-tool':errors.length?'wb-unavailable':'wb-record';
+  throw new SearchFailure(kind,0,usage);
  }
  return {sources,usage,count,mode};
 }
-export async function workbuddy(args,signal){
+export async function workbuddy(args,signal,timeoutMs=18000){
  signal?.throwIfAborted();
  const node=resolveNode();
  if(!node||!existsSync(cli))throw Error('找不到 Node.js 或 WorkBuddy CLI，请重新运行安装工具。');
@@ -88,7 +100,7 @@ export async function workbuddy(args,signal){
  let out='',err='',reason,pending='',submitted=false;
  const stop=why=>{reason??=why;child.kill()};
  const onAbort=()=>stop('已取消 WorkBuddy AI 搜索');
- const timer=setTimeout(()=>stop('WorkBuddy AI 搜索超时'),39500);
+ const timer=setTimeout(()=>stop('WorkBuddy AI 搜索超时'),timeoutMs);
  signal?.addEventListener('abort',onAbort,{once:true});
  try{
   await new Promise((done,fail)=>{
@@ -117,6 +129,10 @@ export async function workbuddy(args,signal){
    child.stdin.write(JSON.stringify({type:'control_request',request_id:uid,request:{subtype:'initialize'}})+'\n');
   });
   signal?.throwIfAborted();
+  if(reason==='WorkBuddy AI 搜索超时'){
+   if(!submitted)throw Error('WorkBuddy AI 登录校验超时。未发送搜索词。');
+   throw new SearchFailure('wb-timeout');
+  }
   if(reason)throw Error(reason);
   if(!submitted)throw Error('未能确认 WorkBuddy AI 国际版搜索账号，未提交检索词。请检查国际站登录。');
   const actual=readTrial(out,err);
