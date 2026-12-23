@@ -4,9 +4,9 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {copyFileSync,mkdirSync,mkdtempSync,existsSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join,dirname} from 'node:path';
+import {join,dirname,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {safeEntry,checkedPackage} from '../app/native-fetch.mjs';
+import {safeEntry,checkedPackage,unpack} from '../app/native-fetch.mjs';
 
 const urls={
  sub2api:'https://github.com/Wei-Shaw/sub2api/releases/download/v0.2.29/sub2api.zip',
@@ -27,8 +27,16 @@ test('native archives reject unsafe paths, links to other download origins and m
 });
 
 const supported=process.platform==='win32'&&process.arch==='x64';
+test('tar only accepts a validated ASCII archive in the expected staging directory',async()=>{
+ const dir=join(tmpdir(),'staging 中文');
+ const pkg=checkedPackage('postgres',{url:urls.postgres,sha256:'a'.repeat(64)});
+ for(const [name,file] of [['postgres.zip',join(dir,'other.zip')],['../other.zip',join(dir,'..','other.zip')],['中文.zip',join(dir,'中文.zip')]]){
+  await assert.rejects(unpack('unused',{...pkg,filename:name},file,dir,join(dir,'out')),/暂存位置/);
+ }
+});
 test('native installer stages only checked local ZIPs, preserves notices and detects file changes',{skip:!supported},async()=>{
- const dir=mkdtempSync(join(tmpdir(),'dsh-runtime 中文-'));
+ // This also exposes lossy argv conversion on a Chinese ANSI code page.
+ const dir=mkdtempSync(join(tmpdir(),'dsh-runtime 中文 \u{1f9ea}-'));
  const old=process.env.DSH_NATIVE_CACHE;
  try{
   const root=join(dir,'runtime'),app=join(dir,'app'),cache=join(dir,'downloads');
@@ -50,7 +58,10 @@ test('native installer stages only checked local ZIPs, preserves notices and det
     const dest=join(cwd,e);
     mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,'test data only');
    }
-   execFileSync(tar,['-acf',zip,...entries],{cwd,windowsHide:true});
+   // Keep the Chinese and space-containing cwd, including on en-US CI.
+   const archive=relative(cwd,zip).replaceAll('\\','/');
+   assert.equal(archive,'../downloads/'+n+'.zip');
+   execFileSync(tar,['-acf',archive,...entries],{cwd,windowsHide:true});
    records[n]={url:urls[n],sha256:createHash('sha256').update(readFileSync(zip)).digest('hex')};
   }
   const manifest=join(app,'native-packages.json');

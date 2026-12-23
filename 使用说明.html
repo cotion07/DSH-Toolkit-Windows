@@ -13,7 +13,7 @@ code,kbd{background:#eaf2f3;font:500 .95em/1.55 Consolas,"Microsoft YaHei",monos
 @media print{header,header p,.brand,kbd,body{background:white;color:black}main,header,section{padding:0}section{border:0}nav{display:none}h2,h3{break-after:avoid}li,p,tr,pre,.cards{break-inside:avoid}body{font-size:10.5pt}}
 </style></head>
 <body><main id="top">
-<header><div class="brand">DSH TOOLKIT　/　WINDOWS　/　2.0 RC4</div><h1>新电脑安装与验收指南</h1><p>用一个菜单管理联网搜索、双账号聊天和积分调度。先选择需要的功能，完成一项后再接入下一项。保留原有的模型和网页获取提供方。</p></header>
+<header><div class="brand">DSH TOOLKIT　/　WINDOWS　/　2.0 RC5</div><h1>新电脑安装与验收指南</h1><p>用一个菜单管理联网搜索、双账号聊天和积分调度。先选择需要的功能，完成一项后再接入下一项。保留原有的模型和网页获取提供方。</p></header>
 <nav><a href="#choose">选择路线</a><a href="#start">准备</a><a href="#components">安装与更新</a><a href="#search">搜索</a><a href="#native">已有网关</a><a href="#new">新建网关</a><a href="#credits">积分调度</a><a href="#check">验收</a><a href="#undo">停用与恢复</a><a href="#trouble">排错</a></nav>
 <section id="choose"><h2><span>01</span>选择安装路线</h2>
 <div class="cards"><div><small>01　SEARCH</small><b>只给 DSH 加搜索</b><p>选 1 双引擎或 2 仅 Exa，之后选 3。无需 Docker、Cockpit 或 Sub2API。</p></div>
@@ -123,6 +123,7 @@ code,kbd{background:#eaf2f3;font:500 .95em/1.55 Consolas,"Microsoft YaHei",monos
 <section id="trouble"><h2><span>09</span>常见问题</h2>
 <h3>桌面版已装过此前的定制插件</h3><p>工具看到同名组件会保护原设置。旧版独立调度继续使用原有查看器。此工具不会自动接管旧插件。菜单 5、12、13 只负责此工具自己注册的配置。</p>
 <h3>Windows 原生服务未启动</h3>
+<p>RC5 支持在英文 Windows 的中文临时目录中创建和读取原生组件 ZIP。若旧版在 <code>tar.exe</code> 打开归档时失败，请完整解压新版工具箱，并从原菜单继续。无需重装已经正常运行的服务，也无需更改系统区域。仍失败时先检查原包校验、磁盘空间和完整路径长度。</p>
 <p>确保 15432、16379、18090、18191 和 18192 端口未被占用。工具不会关闭其他程序。查看 <code>plugin-data\dsh-search-kit\native\logs</code> 里的本机日志，分享前脱敏。若下载校验失败，请核对原始文件名和哈希，不要关闭校验。初始化中断后重新选 7。既有库被检测到不兼容时请先备份，避免手工覆盖。</p>
 <p>安装后不要移动 <code>native</code> 目录或把它带到其他电脑。服务停止后可备份该目录，包含机密凭据须保存在受保护的位置。工具不会删除数据库，计划清理时先依次撤销调度、聊天并停止服务。</p>
 <h3>提示 Docker 或容器连接失败</h3><p>确认 Docker Desktop 已启动、使用本地 Linux 容器，端口没有冲突。若容器不能通过 host.docker.internal 连接本机，请先检查 Docker 网络。请勿为通过测试而关闭防火墙或把监听地址改成所有网卡。</p>

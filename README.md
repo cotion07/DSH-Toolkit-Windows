@@ -2,7 +2,7 @@
 
 为 DeepSeek Harness 桌面版提供三个可独立管理的本地组件，支持 Exa 和 WorkBuddy AI 国际版搜索、Sub2API 双账号聊天，以及基于 Cockpit Tools 的积分调度。
 
-**2.0.0-rc.4 · Windows x64**。已在 DeepSeek Harness 0.3.0-rc.2 环境下验证桌面配置和原生适配器。Windows 原生网关已验证安装、启动与重启。双 CLI 登录和 Docker 部署仍需在目标电脑上验收。仓库与服务商没有官方隶属关系。
+**2.0.0-rc.5 · Windows x64**。已在 DeepSeek Harness 0.3.0-rc.2 环境下验证桌面配置和原生适配器。Windows 原生网关已验证安装、启动与重启。双 CLI 登录和 Docker 部署仍需在目标电脑上验收。仓库与服务商没有官方隶属关系。
 
 [安装手册](./使用说明.html) · [搜索详解](./搜索说明.html) · [验收记录](./VERIFICATION.md) · [安全说明](./SECURITY.md) · [外部依赖](./THIRD_PARTY.md)
 
@@ -53,6 +53,12 @@
 ### 复用下载
 
 可将 [组件清单](./app/native-packages.json) 中的三个原包和按需选用的 `Cockpit.Tools_1.6.5_x64-setup.exe` 放在项目根目录 downloads/ 或通过环境变量 DSH_NATIVE_CACHE 指定。安装时执行同样的校验。不要复制运行目录或管理员密码。CLI 登录请在新电脑本机完成。
+
+## 中文路径与 Windows CI
+
+RC5 修复了英文系统下 Windows 自带 tar 可能无法打开中文临时路径中 ZIP 的问题。创建测试包和解压真实原生组件时，Node.js 负责设置工作目录，传给 tar 的归档路径只含 ASCII 字符。安装、受支持的升级和离线包复用都可沿用原有目录，无需更改 Windows 区域设置。
+
+在 Windows x64 运行 `node --test tests/native-fetch.test.mjs` 可单独复测。仓库中的 windows-latest 作业通过 npm test 运行同一测试。用 GitHub Actions 确认远程结果时，请查看包含该改动的提交对应的 Offline checks。
 
 ## 开发与验证
 

@@ -20,6 +20,7 @@ const maxBytes=1024**3;
 const check=(ok,msg)=>{if(!ok)throw Error(msg)};
 const receipt='native-integrity.json';
 const regular=p=>existsSync(p)&&lstatSync(p).isFile();
+const archiveName=/^[a-z0-9][a-z0-9._+-]{1,145}\.(?:zip|tar\.gz|tgz)$/i;
 
 export function checkedPackage(name,record){
  const invalid='原生组件包清单无效，请重新解压完整的工具箱。';
@@ -31,7 +32,7 @@ export function checkedPackage(name,record){
    '/redis-windows/redis-windows/releases/download/':'/wei-shaw/sub2api/releases/download/');
  const filename=record.filename??basename(url.pathname);
  check(source&&names.includes(name)&&url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&
-   /^[a-z0-9][a-z0-9._+-]{1,145}\.(?:zip|tar\.gz|tgz)$/i.test(filename)&&
+   typeof filename==='string'&&archiveName.test(filename)&&
    /^[a-f0-9]{64}$/i.test(record.sha256),invalid);
  return {name,url:url.href,filename,sha256:record.sha256.toLowerCase()};
 }
@@ -112,14 +113,20 @@ function findRoot(folder,exe){
  return join(folder,matches[0].name);
 }
 export async function unpack(tar,pkg,file,dir,out){
+ // Windows tar can narrow argv to the active code page. Node passes cwd via
+ // CreateProcessW, so keep the Unicode staging path out of tar's arguments.
+ check(names.includes(pkg.name)&&typeof pkg.filename==='string'&&archiveName.test(pkg.filename)&&
+  resolve(file)===resolve(dir,pkg.filename),
+  '待解压的安装包不在预期的暂存位置。');
  const cwd=join(dir,pkg.name);
+ const archive='../'+pkg.filename;
  mkdirSync(cwd);
  // EDB bundles pgAdmin and developer headers. The server needs only bin,
  // lib and share. Keep all of the original license notices at the root.
  const excludes=pkg.name==='postgres'?['pgAdmin 4','StackBuilder','doc','include'].map(x=>'--exclude=pgsql/'+x):[];
  async function run(flag){
   try{
-   const {stdout}=await execute(tar,[flag,file,...excludes],{cwd,windowsHide:true,maxBuffer:32*1024*1024,timeout:480000});
+   const {stdout}=await execute(tar,[flag,archive,...excludes],{cwd,windowsHide:true,maxBuffer:32*1024*1024,timeout:480000});
    return stdout.split(/\r?\n/).filter(Boolean);
   }catch{throw Error('无法读取或解压 '+pkg.filename+'。请检查系统 tar.exe、磁盘空间及路径长度。')}
  }

@@ -1,6 +1,6 @@
 {
   "name": "dsh-toolkit-windows",
-  "version": "2.0.0-rc.4",
+  "version": "2.0.0-rc.5",
   "description": "Optional search, dual-account chat routing and credit scheduling for DeepSeek Harness on Windows",
   "private": true,
   "type": "module",
